@@ -103,29 +103,38 @@
     </div>
 
     <script>
-        let state = 'initial'; // States: initial, asking, pleading, accepted
+        let state = 'initial'; // States: initial, asking, pleading1, pleading2, pleading3, pleading4, finalPleading, accepted
 
         function handleButton1() {
+            // Button 1 is always "Yes" except in initial state
             if (state === 'initial') {
-                // First click on either button goes to asking state
                 goToAskingState();
-            } else if (state === 'asking') {
-                // "Yes" button clicked
-                goToAcceptedState();
-            } else if (state === 'pleading') {
-                // "Yes" button clicked
+            } else {
+                // Any "Yes" goes to accepted state
                 goToAcceptedState();
             }
         }
 
         function handleButton2() {
             if (state === 'initial') {
-                // First click on either button goes to asking state
+                // ":3c" button - go to asking
                 goToAskingState();
             } else if (state === 'asking') {
-                // "No" button clicked
-                goToPleadingState();
-            } else if (state === 'pleading') {
+                // "No" button clicked - start pleading
+                goToPleading1State();
+            } else if (state === 'pleading1') {
+                // "No" button clicked - continue pleading
+                goToPleading2State();
+            } else if (state === 'pleading2') {
+                // "No" button clicked - continue pleading
+                goToPleading3State();
+            } else if (state === 'pleading3') {
+                // "No" button clicked - continue pleading
+                goToPleading4State();
+            } else if (state === 'pleading4') {
+                // "No" button clicked - go to final pleading with "Fine..." button
+                goToFinalPleadingState();
+            } else if (state === 'finalPleading') {
                 // "Fine.... *rolls eyes*" button clicked
                 goToAcceptedState();
             }
@@ -138,9 +147,37 @@
             document.getElementById('button2').textContent = 'No';
         }
 
-        function goToPleadingState() {
-            state = 'pleading';
+        function goToPleading1State() {
+            state = 'pleading1';
             document.getElementById('messageText').textContent = 'pleaseeeeeeee >-<';
+            document.getElementById('button1').textContent = 'Yes';
+            document.getElementById('button2').textContent = 'No';
+        }
+
+        function goToPleading2State() {
+            state = 'pleading2';
+            document.getElementById('messageText').textContent = 'I\'ll be a good boy >-<';
+            document.getElementById('button1').textContent = 'Yes';
+            document.getElementById('button2').textContent = 'No';
+        }
+
+        function goToPleading3State() {
+            state = 'pleading3';
+            document.getElementById('messageText').textContent = 'I moisturized !!! >-<';
+            document.getElementById('button1').textContent = 'Yes';
+            document.getElementById('button2').textContent = 'No';
+        }
+
+        function goToPleading4State() {
+            state = 'pleading4';
+            document.getElementById('messageText').textContent = 'Im begging pleasee pleasee pleaseeeeee';
+            document.getElementById('button1').textContent = 'Yes';
+            document.getElementById('button2').textContent = 'No';
+        }
+
+        function goToFinalPleadingState() {
+            state = 'finalPleading';
+            document.getElementById('messageText').textContent = 'Im begging pleasee pleasee pleaseeeeee';
             document.getElementById('button1').textContent = 'Yes';
             document.getElementById('button2').textContent = 'Fine.... *rolls eyes*';
         }
