@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Surprise 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffd6e8 0%, #ffb3d9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .gif-container {
+            margin-bottom: 30px;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .text {
+            font-size: 28px;
+            color: #ff69b4;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.5);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial', sans-serif;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="gif-container">
+            <img id="puppyGif" src="sad_puppy.gif" alt="Puppy">
+        </div>
+        
+        <div class="text" id="messageText">
+            I'm sorry this is late &gt;-&lt;
+        </div>
+        
+        <div class="buttons" id="buttonContainer">
+            <button id="button1" onclick="handleButton1()">What is it?</button>
+            <button id="button2" onclick="handleButton2()">:3c</button>
+        </div>
+    </div>
+
+    <script>
+        let state = 'initial'; // States: initial, asking, pleading, accepted
+
+        function handleButton1() {
+            if (state === 'initial') {
+                // First click on either button goes to asking state
+                goToAskingState();
+            } else if (state === 'asking') {
+                // "Yes" button clicked
+                goToAcceptedState();
+            } else if (state === 'pleading') {
+                // "Yes" button clicked
+                goToAcceptedState();
+            }
+        }
+
+        function handleButton2() {
+            if (state === 'initial') {
+                // First click on either button goes to asking state
+                goToAskingState();
+            } else if (state === 'asking') {
+                // "No" button clicked
+                goToPleadingState();
+            } else if (state === 'pleading') {
+                // "Fine.... *rolls eyes*" button clicked
+                goToAcceptedState();
+            }
+        }
+
+        function goToAskingState() {
+            state = 'asking';
+            document.getElementById('messageText').textContent = 'Will you be my Valentines? >-<';
+            document.getElementById('button1').textContent = 'Yes';
+            document.getElementById('button2').textContent = 'No';
+        }
+
+        function goToPleadingState() {
+            state = 'pleading';
+            document.getElementById('messageText').textContent = 'pleaseeeeeeee >-<';
+            document.getElementById('button1').textContent = 'Yes';
+            document.getElementById('button2').textContent = 'Fine.... *rolls eyes*';
+        }
+
+        function goToAcceptedState() {
+            state = 'accepted';
+            document.getElementById('puppyGif').src = 'happy_puppy.gif';
+            document.getElementById('messageText').textContent = 'I love you :3';
+            document.getElementById('buttonContainer').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
